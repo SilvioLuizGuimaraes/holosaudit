@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: coletor
+
+  datasource:
+    url: ${SQLSERVER_URL:jdbc:sqlserver://localhost:1433;databaseName=holosAudit;encrypt=true;trustServerCertificate=true}
+    username: sa
+    password: ${SQLSERVER_PASSWORD:Auditoria!Local2026}
+    hikari:
+      maximum-pool-size: 2
+      connection-timeout: 3000
+
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: "1"
+      properties:
+        max.block.ms: 100
+        linger.ms: 20
+
+coletor:
+  kafka:
+    topico: auditoria.acesso.bruto
+
+  proxies-confiaveis: ""
+
+  chaves:
+    intervalo-recarga: 60s
+
+logging:
+  level:
+    br.com.holos.auditoria.coletor: INFO
