@@ -1,4 +1,4 @@
-package br.com.holos.auditoria.coletor.web;
+package br.com.holos.auditoria.coletor.entrada;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;

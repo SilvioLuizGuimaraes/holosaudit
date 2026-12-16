@@ -1,8 +1,6 @@
-package br.com.holos.auditoria.coletor.controller;
+package br.com.holos.auditoria.coletor.entrada;
 
 import br.com.holos.auditoria.coletor.dominio.ServicoDeColeta;
-import br.com.holos.auditoria.coletor.dto.ColetaRecebida;
-import br.com.holos.auditoria.coletor.web.IpDoCliente;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -39,8 +37,7 @@ public class ColetaController  {
     }
 
     @PostMapping(path = "/coleta", consumes = MediaType.TEXT_PLAIN_VALUE)
-    public ResponseEntity<Void> receber(@RequestBody(required = false) String corpo,
-                                        HttpServletRequest requisicao) {
+    public ResponseEntity<Void> receber(@RequestBody(required = false) String corpo, HttpServletRequest requisicao) {
         processar(corpo, requisicao);
         return ResponseEntity.noContent()
                 .cacheControl(CacheControl.noStore())
@@ -48,9 +45,7 @@ public class ColetaController  {
     }
 
     @GetMapping(path = "/coleta")
-    public ResponseEntity<byte[]> receberPorPixel(
-            @RequestParam(name = "d", required = false) String dados,
-            HttpServletRequest requisicao) {
+    public ResponseEntity<byte[]> receberPorPixel(@RequestParam(name = "d", required = false) String dados, HttpServletRequest requisicao) {
         processar(dados, requisicao);
         return ResponseEntity.ok()
                 .contentType(MediaType.IMAGE_GIF)

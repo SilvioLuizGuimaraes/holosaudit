@@ -1,4 +1,4 @@
-package br.com.holos.auditoria.coletor.dto;
+package br.com.holos.auditoria.coletor.entrada;
 
 public record ColetaRecebida(
         String chave,

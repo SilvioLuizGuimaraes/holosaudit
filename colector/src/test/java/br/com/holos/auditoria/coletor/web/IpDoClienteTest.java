@@ -1,5 +1,6 @@
 package br.com.holos.auditoria.coletor.web;
 
+import br.com.holos.auditoria.coletor.entrada.IpDoCliente;
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

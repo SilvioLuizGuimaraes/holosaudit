@@ -7,6 +7,10 @@ server:
 spring:
   application:
     name: coletor
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
 
   datasource:
     url: ${SQLSERVER_URL:jdbc:sqlserver://localhost:1433;databaseName=holosAudit;encrypt=true;trustServerCertificate=true}

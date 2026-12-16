@@ -1,6 +1,6 @@
 package br.com.holos.auditoria.coletor.dominio;
 
-import br.com.holos.auditoria.coletor.dto.ColetaRecebida;
+import br.com.holos.auditoria.coletor.entrada.ColetaRecebida;
 import br.com.holos.auditoria.coletor.portais.ChavesDePortal;
 import br.com.holos.auditoria.coletor.saida.DestinoDeAcesso;
 import org.slf4j.Logger;
