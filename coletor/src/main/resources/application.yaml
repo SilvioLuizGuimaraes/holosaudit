@@ -13,7 +13,7 @@ spring:
     open-in-view: false
 
   datasource:
-    url: ${SQLSERVER_URL:jdbc:sqlserver://localhost:1433;databaseName=holosAudit;encrypt=true;trustServerCertificate=true}
+    url: ${SQLSERVER_URL:jdbc:sqlserver://localhost:1433;databaseName=seloGeo;encrypt=true;trustServerCertificate=true}
     username: sa
     password: ${SQLSERVER_PASSWORD:Auditoria!Local2026}
     hikari:
