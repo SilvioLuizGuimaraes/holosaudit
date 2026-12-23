@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jornal de Teste — simula o site de um associado</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 42rem; margin: 3rem auto; padding: 0 1.5rem;
+           line-height: 1.7; color: #1a1a1a; }
+    header { border-bottom: 3px double #1a1a1a; padding-bottom: .75rem; margin-bottom: 2rem; }
+    h1 { font-size: 1.6rem; margin: 0; letter-spacing: .02em; }
+    nav a { margin-right: 1.25rem; color: #0b57a4; text-decoration: none; font-size: .95rem; }
+    nav a:hover { text-decoration: underline; }
+    .aviso { background: #f6f4ee; border-left: 4px solid #b8860b; padding: 1rem 1.25rem;
+             font-family: system-ui, sans-serif; font-size: .9rem; line-height: 1.6; }
+    code { background: #eee; padding: .1rem .35rem; border-radius: 3px; font-size: .85em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jornal de Teste</h1>
+    <nav>
+      <a href="#" onclick="history.pushState({},'','/politica/eleicao-municipal');return false">Política</a>
+      <a href="#" onclick="history.pushState({},'','/economia/safra-2027');return false">Economia</a>
+      <a href="#" onclick="history.pushState({},'','/cidades/obra-da-praca');return false">Cidades</a>
+    </nav>
+  </header>
+
+  <p>Esta página simula o site de um associado com o trecho de coleta instalado.
+  Abra as ferramentas do navegador na aba de rede e procure a chamada para
+  <code>/coleta</code>.</p>
+
+  <p>Clicar nos links acima troca a rota sem recarregar a página, que é o
+  comportamento de portal com navegação dinâmica. Cada rota nova deve gerar
+  exatamente um envio; voltar para uma rota já visitada não deve gerar nenhum.</p>
+
+  <div class="aviso">
+    <strong>Conferência da primeira execução</strong><br>
+    Com o coletor no ar, abrir esta página deve produzir uma mensagem no tópico
+    <code>auditoria.acesso.bruto</code> em poucos segundos. Se o coletor estiver
+    fora do ar, esta página tem que continuar carregando normalmente — isso faz
+    parte do teste, e é a regra mais importante do trecho de coleta.
+  </div>
+
+  <!-- É assim que o associado instala. Uma linha, igual em WordPress, Java ou .NET. -->
+  <script defer src="/auditoria.js"
+          data-chave="PORTAL-TESTE-0001"
+          data-destino="http://localhost:8080/coleta"></script>
+</body>
+</html>

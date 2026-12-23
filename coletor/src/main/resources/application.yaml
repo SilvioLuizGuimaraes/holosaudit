@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 4000
   error:
     whitelabel:
       enabled: false
@@ -10,6 +10,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     open-in-view: false
 
   datasource:
@@ -41,4 +43,4 @@ coletor:
 
 logging:
   level:
-    br.com.holos.auditoria.coletor: INFO
+    br.com.holos.auditoria.coletor: DEBUG

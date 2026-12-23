@@ -1,0 +1,46 @@
+server:
+  port: 4001
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: processador
+  datasource:
+    url: ${SQLSERVER_URL:jdbc:sqlserver://localhost:1433;databaseName=seloGeo;encrypt=true;trustServerCertificate=true}
+    username: sa
+    password: ${SQLSERVER_PASSWORD:Auditoria!Local2026}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 3000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    consumer:
+      group-id: processador
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: manual
+      concurrency: 3
+
+processador:
+  kafka:
+    topico: auditoria.acesso.bruto
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+logging:
+  level:
+    br.com.holos.auditoria.processador: DEBUG
