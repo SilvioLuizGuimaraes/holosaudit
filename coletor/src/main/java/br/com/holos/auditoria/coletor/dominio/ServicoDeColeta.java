@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.UUID;
 
 @Service
 public class ServicoDeColeta {
@@ -42,6 +43,7 @@ public class ServicoDeColeta {
         }
 
         destino.receber(new Acesso(
+                UUID.randomUUID(),
                 idPortal,
                 Instant.now(relogio),
                 ip,

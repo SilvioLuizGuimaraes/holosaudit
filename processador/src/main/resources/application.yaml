@@ -30,6 +30,11 @@ spring:
     listener:
       ack-mode: manual
       concurrency: 3
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+    table: auditoriaMigracao
 
 processador:
   kafka:
