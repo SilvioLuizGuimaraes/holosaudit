@@ -30,6 +30,9 @@ spring:
     listener:
       ack-mode: manual
       concurrency: 3
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
   flyway:
     enabled: true
     baseline-on-migrate: true
@@ -39,6 +42,12 @@ spring:
 processador:
   kafka:
     topico: auditoria.acesso.bruto
+  visitante:
+    segredo: ${VISITANTE_SEGREDO:segredo-local-trocar-em-producao}
+  geo:
+    cidade: ${GEO_CIDADE:C:/geo/GeoLite2-City.mmdb}
+    asn: ${GEO_ASN:C:/geo/GeoLite2-ASN.mmdb}
+    raio-maximo-km: 50
 
 management:
   endpoints:
